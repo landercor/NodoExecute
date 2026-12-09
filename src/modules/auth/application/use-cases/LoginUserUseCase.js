@@ -4,7 +4,6 @@
  * Depende de AuthDomainService y UserRepository (inyectados).
  */
 import { AuthDomainService } from '../../domain/services/AuthDomainServices.js';
-import { JwtServices } from '../../../../core/security/jwt.js';
 
 export class LoginUserUseCase {
     /**
@@ -12,7 +11,7 @@ export class LoginUserUseCase {
      * @param {UserRepository} deps.userRepository - Repositorio de usuarios
      * @param {AuthDomainService} [deps.authDomainService] - Servicio de credenciales
      */
-    constructor({ userRepository,authDomainService = new AuthDomainService() }) {
+    constructor({ userRepository, authDomainService = new AuthDomainService() }) {
         this.userRepository = userRepository;
         this.authDomainService = authDomainService;
     }
@@ -48,19 +47,8 @@ export class LoginUserUseCase {
             throw error;
         }
 
-        // Actualizar último inicio de sessión
-        await this.userRepository.updateLastLogin(user.id, new Date());
-
-        const token = JwtServices.sign({
-             id: user.id,
-             email: user.email,
-             role: user.role,
-
-        });
-
         // Devolver datos seguros (sin passwordHash)
         return {
-            token,
             id: user.id,
             firstName: user.firstName,
             lastName: user.lastName,
