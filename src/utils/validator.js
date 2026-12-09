@@ -17,7 +17,7 @@ export const validate = (schema) => {
             next();
         } catch (error) {
             if (error instanceof ZodError) {
-                const messages = error.errors.map((e) => `${e.path.join('.')}: ${e.message}`);
+                const messages = error.issues.map((e) => `${e.path.join('.')}: ${e.message}`);
                 const err = new Error('Error de validación: ' + messages.join('; '));
                 err.status = 400;
                 return next(err);

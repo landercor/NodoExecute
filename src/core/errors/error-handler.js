@@ -17,8 +17,9 @@ export const notFoundHandler = (req, res, next) => {
 }
 
 export function errorHandler(err, req, res, next) {
-    const statusCode = err.status || 500;
+    const statusCode = err.statusCode || err.status || 500;
 
+    console.error('[SEG-01]: [ERROR handler] ', err);
     res.status(statusCode).json({
         success: false,
         status: statusCode,
@@ -27,10 +28,6 @@ export function errorHandler(err, req, res, next) {
         message:
             statusCode >= 500
                 ? 'Error de servidor interno'
-                : err.message,
-        ...(process.env.NODE_ENV === 'development' && {
-            details: err.message,
-            stack: err.stack,
-        }),
+                : err.message
     });
 }
