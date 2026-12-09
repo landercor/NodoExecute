@@ -7,6 +7,15 @@ const updateProfileSchema = z.object({
     phone: z.string().min(7).trim().optional(),
 });
 
+/**
+ * @description Middleware para validar los datos de actualización del perfil de usuario
+ * @param {object} req - Objeto de solicitud de Express
+ * @param {object} res - Objeto de respuesta de Express
+ * @param {function} next - Función para pasar al siguiente middleware
+ * @returns {Promise<void>} - No retorna nada, pero llama a next() si la validación es exitosa
+ * @throws {AppError} - Lanza un error si la validación falla
+ */
+
 export const updateProfileValidator = validate(updateProfileSchema);
 
 export class ValidatorsUser {
@@ -17,9 +26,8 @@ export class ValidatorsUser {
             lastName: zod.string().min(3).trim().optional(),
             phone: zod.string().min(10).trim().optional(),
         });
-
         const result = userValidator.safeParse(data);
-
+        
         if (!result.success) {
             result.status(400).json({
                 message: "invalid Data",
