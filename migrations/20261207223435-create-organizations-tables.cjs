@@ -11,26 +11,26 @@ module.exports = {
         allowNull: false,
       },
       name: {
-        type: Sequelize.VARCHAR(150),
+        type: Sequelize.STRING(150),
         allowNull: false,
       },
       legal_name: {
-        type: Sequelize.VARCHAR(200),
+        type: Sequelize.STRING(200),
         allowNull: false,
         unique: true,
       },
       tax_id: {
-        type: Sequelize.VARCHAR(50),
+        type: Sequelize.STRING(50),
         allowNull: false,
         unique: true,
       },
       email: {
-        type: Sequelize.VARCHAR(250),
+        type: Sequelize.STRING(250),
         allowNull: false,
         unique: true,
       },
       phone: {
-        type: Sequelize.VARCHAR(25),
+        type: Sequelize.STRING(25),
         allowNull: true,
       },
       address: {
