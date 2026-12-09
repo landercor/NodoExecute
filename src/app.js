@@ -9,6 +9,7 @@ import {
     notFoundHandler,
     errorHandler,
 } from './core/errors/error-handler.js';
+import userRouter from './modules/users/presentation/routes/user.routes.js';
 
 const app = express();
 app.use(corsMiddleware);
@@ -29,6 +30,7 @@ app.use(csrfMiddleware);
 
 app.use('/health', healthRoutes);
 app.use('/auth', authRoutes);
+app.use('/users', userRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
