@@ -1,6 +1,5 @@
-import { object } from "zod";
 
-export const HttpStatus = Object.freeze ({
+export const HttpStatus = Object.freeze({
     OK: 200,
     CREATED: 201,
     BAD_REQUEST: 400,
@@ -13,7 +12,7 @@ export const HttpStatus = Object.freeze ({
     SERVICE_UNAVAILABLE: 503
 });
 
-export const DefaultMessages = object.freeze({
+export const DefaultMessages = Object.freeze({
     [HttpStatus.BAD_REQUEST]: 'Solicitud incorrecta',
     [HttpStatus.UNAUTHORIZED]: 'No autorizado',
     [HttpStatus.FORBIDDEN]: 'Acceso denegado',
