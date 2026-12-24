@@ -17,6 +17,23 @@ export const notFoundHandler = (req, res, next) => {
 }
 
 export function errorHandler(err, req, res, next) {
+
+    const pgCode = err.parent?.code || err.origingal?.code;
+
+    if (pgCode === '23505') {
+        return res.status(409).json({
+            success: false, status: 409, message: 'El registro ya existe(conflicto de unicidad)'
+        });
+    }
+    if (pgCode === '23503') {
+        return res.status(400).json({
+            success: false, status: 400, message: 'Referencia inválida: el registro relacionado no existe'
+        });
+    }
+    if (pgCode === '23514') {
+        return res.status(400).json({ success: false, status: 400, message: 'Los datos no cumplen las restricciones de validación' });
+    }
+
     const statusCode = err.statusCode || err.status || 500;
 
     console.error('[SEG-01]: [ERROR handler] ', err);

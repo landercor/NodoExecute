@@ -27,7 +27,12 @@ export class ValidatorsUser {
             phone: zod.string().min(10).trim().optional(),
         });
         const result = userValidator.safeParse(data);
-        
+
+        /**
+         * @param {object} result - Objeto de resultado de la validación
+         * @returns {Promise<void>} - No retorna nada, pero llama a next() si la validación es exitosa
+         * @throws {AppError} - Lanza un error si la validación falla
+         */
         if (!result.success) {
             result.status(400).json({
                 message: "invalid Data",
